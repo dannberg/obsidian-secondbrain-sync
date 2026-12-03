@@ -76,7 +76,7 @@ Rate limit reached for {tool}. Retry in {N} seconds.
 A digest was generated on request recently. On-demand digests are limited to one every 15 minutes. Retry in {N} seconds.
 ```
 
-**Fix:** wait `retry_after` seconds. Calling again sooner still uses one of your 20 calls for the hour. See [Digest cooldown](limits.md#digest-cooldown).
+**Fix:** wait `retry_after` seconds. A call refused for this reason does not use one of your 20 calls for the hour. See [Digest cooldown](limits.md#digest-cooldown).
 
 You may also see this related message when a digest is already being generated. The fix is the same.
 

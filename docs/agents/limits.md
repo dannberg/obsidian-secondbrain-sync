@@ -14,7 +14,7 @@ When you reach a limit, your agent gets `Rate limit reached for {tool}. Retry in
 
 You can run one on-demand digest every 15 minutes. The 15 minutes are counted from when the previous on-demand run started, whether it succeeded or failed.
 
-A `trigger_digest` call refused by the cooldown, or because a digest is already being generated, still uses one of your 20 calls for that hour. Retrying during the cooldown wastes calls, so wait for `retry_after` instead (see [Cooldown active](troubleshooting.md#cooldown-active)).
+A `trigger_digest` call refused by the cooldown, or because a digest is already being generated, does not use one of your 20 calls for that hour. A call that starts a digest still counts, even if generating or emailing it then fails. Wait for `retry_after` before calling again (see [Cooldown active](troubleshooting.md#cooldown-active)).
 
 ## Token limit { #token-limit }
 

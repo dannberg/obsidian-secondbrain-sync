@@ -70,7 +70,7 @@ Generates a digest now, saves it to your history and emails it if email delivery
 
 - **Needs:** **Send a digest now** (`digest:trigger`). See [Permissions](permissions.md#the-six-permissions).
 - **Example request:** "Send me a digest now."
-- **Can't do:** run more than once every 15 minutes, start while another digest is being generated, or run more than 20 times an hour. A call refused by the cooldown still uses one of the 20. See [Digest cooldown](limits.md#digest-cooldown).
+- **Can't do:** run more than once every 15 minutes, start while another digest is being generated, or run more than 20 times an hour. A call refused by the cooldown, or because a digest is already being generated, does not use one of the 20. See [Digest cooldown](limits.md#digest-cooldown).
 
 If generation takes longer than its time limit, your agent gets a still-running message instead of an error (see [Still running](troubleshooting.md#still-running)).
 
