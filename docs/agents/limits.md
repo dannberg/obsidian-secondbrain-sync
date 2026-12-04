@@ -34,10 +34,10 @@ An expired token gets a 401 (see [HTTP 401](troubleshooting.md#http-401)).
 
 A token can't be edited. Its name, permissions and expiry are fixed, so to change any of them, revoke the token and create a new one (see [Create a token](setup.md#create-a-token)).
 
-While your trial or subscription is active, you can revoke a token on the **MCP** page, and your agent's next request with it is refused. **Revoke all** revokes every MCP token and never touches your Obsidian plugin key.
+You can revoke a token on the **MCP** page, and your agent's next request with it is refused. **Revoke all** revokes every MCP token and never touches your Obsidian plugin key.
 
 !!! note "If your subscription lapses"
-    While your account is lapsed you can't open the MCP page, so you can't revoke tokens there, and your agent's requests are refused. A token that hasn't expired works again if you reactivate, including one set to **Never**, so revoke tokens you no longer need before you cancel.
+    Your agent's requests are refused until you reactivate, but your tokens are not revoked. While your account is lapsed, the **MCP** page still lists the tokens you hold, and you can revoke one or all of them there. You can't create a new token until you reactivate. A token that hasn't expired works again once you reactivate, including one set to **Never**, so revoke any you no longer need.
 
 ## Time limits { #time-limits }
 

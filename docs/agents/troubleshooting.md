@@ -72,6 +72,8 @@ Your Second Brain Digest subscription is inactive. Reactivate at https://secondb
 
 This happens when your trial ended or your subscription lapsed. It can also appear partway through a session on search, ask and send-digest calls, which check your subscription again each time.
 
+While your account is lapsed, you can still open the **MCP** page to see the tokens you hold and revoke one or all of them. You can't create a new token until you reactivate.
+
 ## Claude Desktop shows a sign-in or registration error { #mcp-remote-sign-in-error }
 
 Claude Desktop connects through the mcp-remote bridge. When the token is missing, wrong, or still `PASTE_YOUR_TOKEN_HERE`, mcp-remote starts a sign-in flow, and Claude Desktop may show a sign-in or registration error instead of the 401 message.

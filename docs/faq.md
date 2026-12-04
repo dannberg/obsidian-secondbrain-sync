@@ -136,7 +136,7 @@ The note passages and digests your agent asks for go to your agent and the AI pr
 ### How do I disconnect an agent?
 
 Revoke its token on the **MCP** page. **Revoke all** revokes every MCP token and never your plugin key, and the agent's next request is refused.
-While a subscription is lapsed you can't open the MCP page, and a token that hasn't expired works again if you reactivate (see [Token lifetime](agents/limits.md#token-lifetime)).
+While a subscription is lapsed you can still open the **MCP** page to revoke tokens, but you can't create a new token until you reactivate. A token that hasn't expired works again if you reactivate (see [Token lifetime](agents/limits.md#token-lifetime)).
 
 ## Technical Issues
 

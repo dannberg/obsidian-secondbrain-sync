@@ -20,7 +20,7 @@ This is for people who already use an AI agent such as Claude Code or Claude Des
 - A vault synced with the Obsidian plugin. See [Connecting Your Vault](../user-guide/connecting-vault.md).
 - Node.js 20.18.1 or newer, for Claude Desktop only.
 
-If your trial ends or your subscription lapses, your agent's requests are refused until you reactivate. See [HTTP 403](troubleshooting.md#http-403).
+If your trial ends or your subscription lapses, your agent's requests are refused until you reactivate. Your tokens are not revoked: a token that hasn't expired works again once you reactivate, and while you're lapsed the **MCP** page lists your tokens so you can revoke any you no longer need. See [HTTP 403](troubleshooting.md#http-403).
 
 !!! note "An MCP token is not your plugin key"
     You create MCP tokens on the **MCP** page of your account, and they start with `sbdmcp_`. The Obsidian plugin key (the API token in the plugin settings) is separate, and the MCP server rejects it.
