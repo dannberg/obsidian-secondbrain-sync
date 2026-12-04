@@ -42,6 +42,26 @@ You used your Obsidian plugin key by mistake. An MCP token starts with `sbdmcp_`
 
 Claude Code shows the message directly. Claude Desktop may show a sign-in error instead (see [Claude Desktop shows a sign-in or registration error](#mcp-remote-sign-in-error)).
 
+Using Claude Code with the `SBD_MCP_TOKEN` variable? See [Claude Code: 401 even though you set SBD_MCP_TOKEN](#claude-code-variable-not-set).
+
+## Claude Code: 401 even though you set SBD_MCP_TOKEN { #claude-code-variable-not-set }
+
+```
+This MCP token is not valid.
+```
+
+Claude Code reads `SBD_MCP_TOKEN` from the environment it was started in. If the variable isn't set there, Claude Code sends the text `${SBD_MCP_TOKEN}` instead of your token, and the server answers with this message. `claude mcp list` also warns that `SBD_MCP_TOKEN` is missing. If the variable is set but empty, the message says the request needs an MCP token instead.
+
+This happens in a terminal opened before you set the variable, and in an app that was started without it.
+
+**Fix:** add the `export` line to your shell profile with a text editor (see [Claude Code](setup.md#claude-code)), open a new terminal and run `claude mcp list` again.
+
+If you start Claude Code from an app:
+
+- Quit the app completely and open it again after you edit the profile. Reloading a window may not be enough.
+- Editors such as VS Code and JetBrains IDEs may read your shell profile only when they start, so restart them after the edit.
+- On macOS, apps opened from the Dock, Finder or Spotlight may not read your shell profile. If the 401 continues, start the app from a terminal where `claude mcp list` shows the server connected.
+
 ## 403: subscription inactive { #http-403 }
 
 ```

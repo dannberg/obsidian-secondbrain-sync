@@ -35,12 +35,17 @@ Pick the terminal command or a `.mcp.json` file.
     claude mcp add --transport http --scope user secondbraindigest https://secondbraindigest.com/mcp --header 'Authorization: Bearer ${SBD_MCP_TOKEN}'
     ```
 
-    !!! warning "Read this before you rely on the terminal command"
-        The `export` line sets the variable only for the terminal session you run it in, and it puts your token in your shell history. So can any command you paste with your token filled in.
+    !!! tip "Keep the variable for new terminals"
+        Open your shell profile in a text editor (`~/.zshrc` on macOS, `~/.bashrc` on most Linux) and add the first line, with your token in place of `paste-your-token-here`. Save the file, open a new terminal, and run the second line there.
 
-        The header is single-quoted on purpose, so the shell passes the variable to Claude Code as written. It is not confirmed that Claude Code fills in the variable for a server added this way.
+        Editing the file, rather than typing the line into a terminal, keeps your token out of your shell history. The profile holds your token in plain text, so don't share it or sync it publicly, for example in a dotfiles repository.
 
-        If Claude Code reports a 401, use the command with your token filled in from the MCP page, or use the `.mcp.json` file.
+        The header is single-quoted on purpose, so the shell passes `${SBD_MCP_TOKEN}` to Claude Code as written. Claude Code fills in the variable from its own environment each time it connects.
+
+        If you start Claude Code from an app instead of a terminal, quit and reopen the app after you edit the profile. If it still gets a 401, start the app from a terminal, or see [401 even though you set SBD_MCP_TOKEN](troubleshooting.md#claude-code-variable-not-set).
+
+    !!! warning "Commands with your token filled in"
+        Running a command with your token filled in, such as the one the MCP page shows right after you create a token, saves the token in your shell history and in `~/.claude.json`, in plain text.
 
 === ".mcp.json"
 
@@ -60,15 +65,17 @@ Pick the terminal command or a `.mcp.json` file.
     }
     ```
 
-    Set the `SBD_MCP_TOKEN` environment variable to your token before you start Claude Code. Claude Code fills in `${SBD_MCP_TOKEN}` from it when it reads the file.
+    Claude Code fills in `${SBD_MCP_TOKEN}` from its environment when it reads the file, so set the variable in your shell profile as described under **Terminal command**, then start Claude Code from a new terminal.
 
-    Create the file by hand. Running `claude mcp add --scope project` can replace the `${SBD_MCP_TOKEN}` placeholder with your token value. Claude Code asks you to approve project servers the first time.
+    Create the file by hand. Claude Code asks you to approve project servers the first time.
 
     A `.mcp.json` file can be committed with your project, so keep the variable in it, never your real token.
 
+    The `.mcp.json` the MCP page shows with your token filled in holds the token in plain text. Don't commit it to a repository.
+
 ### Check it worked { #check-claude-code }
 
-Run `claude mcp list` in a terminal, or `/mcp` inside a Claude Code session. Then try a read-only request from [Tools](tools.md), for example asking your agent to list your recent digests.
+Open a new terminal and run `claude mcp list` (from your project folder if you use `.mcp.json`), or `/mcp` inside a Claude Code session. `secondbraindigest` should show as connected. If it doesn't, or `claude mcp list` warns that `SBD_MCP_TOKEN` is missing, see [401 even though you set SBD_MCP_TOKEN](troubleshooting.md#claude-code-variable-not-set). Then try a read-only request from [Tools](tools.md), for example asking your agent to list your recent digests.
 
 ## Claude Desktop { #claude-desktop }
 
